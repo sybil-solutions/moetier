@@ -1,0 +1,43 @@
+{
+  "id": "omarchy-rtx5090-ddr5-nvme1",
+  "gpu": {
+    "name": "RTX 5090",
+    "vram_gb": 32,
+    "link": "PCIe 5.0 x16",
+    "h2d_gbps": 56.54,
+    "vram_bw_gbps": 1792
+  },
+  "cpu": {
+    "name": "AMD Ryzen 7 9800X3D",
+    "cores": 8,
+    "isa": "avx512",
+    "ddr": "DDR5 2-channel"
+  },
+  "nvme": {
+    "name": "1x Samsung 9100 PRO 2 TB (PCIe 5.0 x4, dm-crypt, btrfs)",
+    "bw_gbps": 13.67,
+    "bw_qd1_gbps": 9.30,
+    "latency_ms": 0.037,
+    "note": "measured 2026-12-23 on incompressible O_DIRECT 4 GiB file (bypassing btrfs zstd:1 compression): 9,474,048 B records -> 9.302 GB/s QD1 (p50 0.843 ms), 13.668 GB/s QD8, 13.598 GB/s QD16; 1,863,680 B records -> 6.606 GB/s QD1, 12.337 GB/s QD16; 4 KiB QD1 p50 latency 0.037 ms"
+  },
+  "ceilings": {
+    "vram_bw_gbps": 1792,
+    "vram_measured_copy_gbps": 1519.5,
+    "vram_note": "RTX 5090 GDDR7 512-bit (1,792 GB/s spec; 1,519.5 GB/s measured CUDA copy = 84.8%)",
+    "pcie_h2d_gbps": 56.54,
+    "pcie_d2h_gbps": 57.98,
+    "pcie_raw_gbps": 63.0,
+    "pcie_note": "measured pinned 1 GB copies on an idle host (H2D 56.54 GB/s, D2H 57.98 GB/s)",
+    "nvme_read_gbps": 14.0,
+    "nvme_measured_gbps": 13.67,
+    "nvme_note": "1x Samsung 9100 PRO PCIe 5.0 x4 behind LUKS dm-crypt + btrfs; 13.67 GB/s measured at QD8 on incompressible 9.47 MB O_DIRECT records",
+    "ddr_theoretical_gbps": 64.0,
+    "ddr_practical_gbps": 63.64,
+    "ddr_note": "single-CCD Zen 5 FCLK read ceiling (32 B/clk x 2000 MHz = 64.0 GB/s): measured 63.64 GB/s AVX2 / 62.39 GB/s AVX-512 read sum over a 4 GiB buffer (42x L3), 8-16 threads; 42.23 GB/s host memcpy",
+    "cores": 8,
+    "threads": 16,
+    "smt_sibling_offset": 8,
+    "numa_nodes": 1,
+    "gpu_power_w": 575
+  }
+}
